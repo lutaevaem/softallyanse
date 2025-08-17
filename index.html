@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Презентация решения - Soft Альянс</title>
+  <style>
+    .calculator-container { border: 1px solid #ccc; padding: 20px; margin: 20px 0; }
+    .tooltip-container { margin: 20px 0; }
+    .tooltip { position: relative; display: inline-block; border-bottom: 1px dotted #000; cursor: pointer; }
+    .tooltip-text { visibility: hidden; width: 200px; background-color: #555; color: #fff; text-align: center; border-radius: 5px; padding: 5px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -100px; opacity: 0; transition: opacity 0.3s; }
+    .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+    /* Animation for buttons and other elements */
+    button {
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #004e8c; /* Color change on hover */
+    }
+
+    .video-container {
+        margin: 20px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        background-color: #f8f9fa;
+    }
+
+    .video-container iframe {
+        width: 100%;
+        height: 315px;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        color: #004e8c;
+    }
+
+    /* Adaptive styles for mobile */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      header p.subtitle {
+        font-size: 1rem;
+      }
+
+      .calculator-container {
+        padding: 15px;
+        font-size: 1rem;
+      }
+
+      .tooltip-text {
+        width: 180px;
+        font-size: 0.8rem;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav a {
+        padding: 10px;
+      }
+
+      .tooltip {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <h1>Soft Альянс – Презентация решения</h1>
+    <div class="calculator-container">
+        <h3>Калькулятор стоимости</h3>
+        <form id="calcForm">
+            <label for="users">Количество пользователей:</label>
+            <input type="number" id="users" name="users" min="1" max="100" value="1">
+
+            <label for="contract">Срок контракта (в месяцах):</label>
+            <input type="number" id="contract" name="contract" min="6" max="36" value="12">
+
+            <label for="options">Дополнительные опции:</label>
+            <select id="options" name="options">
+                <option value="basic">Базовый пакет</option>
+                <option value="premium">Премиум пакет</option>
+            </select>
+
+            <button type="button" onclick="calculateCost()">Рассчитать стоимость</button>
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <div class="tooltip-container">
+        <p>Меню: <span class="tooltip">Презентация решения<span class="tooltip-text">Этот этап поможет продемонстрировать, как решение соответствует потребностям клиента.</span></span></p>
+        <p>Методики: <span class="tooltip">SPIN<span class="tooltip-text">Методика вопросов для выявления потребностей.</span></span></p>
+    </div>
+
+    <!-- Adding Chatbot, FAQ, and video tutorial section here -->
+    <div id="chatbot" style="position: fixed; bottom: 10px; right: 10px; background-color: #007bff; color: white; padding: 15px; border-radius: 10px; cursor: pointer;">
+        Чат с поддержкой
+    </div>
+    <script>
+      document.getElementById('chatbot').addEventListener('click', function() {
+        alert('Добро пожаловать! Как я могу помочь вам сегодня?');
+      });
+    </script>
+
+    <div class="faq-container">
+      <h2>Часто задаваемые вопросы</h2>
+      <div class="faq-item">
+        <h3>Как оформить заказ?</h3>
+        <p>Вы можете оформить заказ через форму на нашем сайте или связавшись с нами по телефону.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Какие сроки поставки?</h3>
+        <p>Сроки зависят от продукта. Для стандартных товаров — 3-5 рабочих дней, для кастомизированных — до 10 рабочих дней.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Как получить техническую поддержку?</h3>
+        <p>Для получения технической поддержки, пожалуйста, свяжитесь с нами через форму на сайте или позвоните в наш центр поддержки.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Где найти инструкции по использованию продукта?</h3>
+        <p>Все инструкции и руководства по продуктам можно найти в разделе «Поддержка» на нашем сайте или по запросу в чат с поддержкой.</p>
+      </div>
+    </div>
+
+    <div class="video-container">
+        <h3>Видеообучение: Как работать с возражениями</h3>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/YourVideoID" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        function calculateCost() {
+            var users = document.getElementById('users').value;
+            var contract = document.getElementById('contract').value;
+            var options = document.getElementById('options').value;
+            var baseCost = 100;  // Базовая стоимость за пользователя
+            var additionalCost = options === 'premium' ? 50 : 0; // Доплата за премиум пакет
+            var totalCost = (baseCost + additionalCost) * users * (contract / 12);
+
+            document.getElementById('result').innerHTML = "<h3>Ориентировочная стоимость: " + totalCost + " рублей</h3>";
+        }
+    </script>
+</body>
+</html>
